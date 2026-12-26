@@ -13,6 +13,7 @@ import { invoicesRouter } from './routes/invoices';
 import { inventoryRouter } from './routes/inventory';
 import { workforceRouter } from './routes/workforce';
 import { milestonesRouter } from './routes/milestones';
+import { aiRouter } from './routes/ai';
 
 export const app = express();
 
@@ -30,6 +31,7 @@ app.use('/api/invoices', invoicesRouter);
 app.use('/api/inventory', inventoryRouter);
 app.use('/api/workforce', workforceRouter);
 app.use('/api/milestones', milestonesRouter);
+app.use('/api/ai', aiRouter);
 
 app.get('/api/health', async (_req, res) => {
   try {

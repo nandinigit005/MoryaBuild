@@ -45,7 +45,7 @@ export const App: React.FC = () => {
           <Route path="workforce" element={<RoleProtectedRoute allowedRoles={['ADMIN', 'PROJECT_MANAGER']}><WorkforcePage /></RoleProtectedRoute>} />
           <Route path="milestones" element={<RoleProtectedRoute allowedRoles={['ADMIN', 'PROJECT_MANAGER']}><MilestonesPage /></RoleProtectedRoute>} />
           <Route path="invoices" element={<RoleProtectedRoute allowedRoles={['ADMIN', 'PROJECT_MANAGER']}><InvoicesPage /></RoleProtectedRoute>} />
-          <Route path="ai-risk" element={<RoleProtectedRoute allowedRoles={['ADMIN', 'PROJECT_MANAGER']}><AIRiskPage /></RoleProtectedRoute>} />
+          <Route path="ai-risk" element={<AIRiskPage />} />
           <Route path="reports-analytics" element={<RoleProtectedRoute allowedRoles={['ADMIN', 'PROJECT_MANAGER']}><ReportsAnalyticsPage /></RoleProtectedRoute>} />
           <Route path="notifications" element={<RoleProtectedRoute allowedRoles={['ADMIN', 'PROJECT_MANAGER']}><NotificationsPage /></RoleProtectedRoute>} />
           <Route path="client-portal" element={<RoleProtectedRoute allowedRoles={['CLIENT']}><ClientPortalPage /></RoleProtectedRoute>} />

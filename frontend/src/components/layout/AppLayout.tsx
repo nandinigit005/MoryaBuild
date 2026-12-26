@@ -17,7 +17,7 @@ export const AppLayout: React.FC = () => {
     if (path.startsWith('/workforce')) return 'Workforce, Attendance & Wages';
     if (path.startsWith('/milestones')) return 'Milestones, Gantt & Progress Tracking';
     if (path.startsWith('/invoices')) return 'Client Invoices & Receivables';
-    if (path.startsWith('/ai-risk')) return 'AI Cost & Schedule Risk Intelligence';
+    if (path.startsWith('/ai-risk')) return 'AI Project Insights & Risk Intelligence';
     if (path.startsWith('/reports')) return 'Business Analytics & Project Reports';
     if (path.startsWith('/notifications')) return 'Notifications & Updates';
     return 'Construction Management';

@@ -39,7 +39,7 @@ FEATURES = [
     'change_orders_count'
 ]
 
-def train_and_evaluate(data_path: str = None, models_dir: str = None):
+def train_and_evaluate(data_path: str = None, models_dir: str = None, training_data_type: str = None):
     current_dir = os.path.dirname(__file__)
     if models_dir is None:
         models_dir = os.path.join(current_dir, '..', 'models')
@@ -48,12 +48,19 @@ def train_and_evaluate(data_path: str = None, models_dir: str = None):
     if data_path and os.path.exists(data_path):
         print(f"Loading existing dataset from {data_path}...")
         df = pd.read_csv(data_path)
+        dataset_type = training_data_type or "unverified_provided_dataset"
     else:
         print("Generating fresh synthetic construction dataset...")
         df = generate_construction_dataset(n_samples=5000, random_seed=42)
+        dataset_type = training_data_type or "synthetic_demonstration"
         save_data_dir = os.path.join(current_dir, '..', 'data')
         os.makedirs(save_data_dir, exist_ok=True)
         df.to_csv(os.path.join(save_data_dir, 'synthetic_construction_projects.csv'), index=False)
+
+    if dataset_type not in {"synthetic_demonstration", "unverified_provided_dataset", "historical_project_records"}:
+        raise ValueError("Unsupported training data type.")
+    if dataset_type == "historical_project_records" and len(df) < 50:
+        raise ValueError("At least 50 historical project records are required to train a production model.")
 
     X = df[FEATURES]
     y_cost = df['cost_overrun_pct']
@@ -114,8 +121,11 @@ def train_and_evaluate(data_path: str = None, models_dir: str = None):
     metadata = {
         "model_version": "v1.2.0-morya",
         "company": "Morya Enterprises",
-        "training_status": "TRAINED_ON_SYNTHETIC_DEMONSTRATION_DATA",
-        "dataset_type": "synthetic_demonstration",
+        "training_status": "TRAINED_ON_HISTORICAL_DATA" if dataset_type == "historical_project_records" else (
+            "TRAINED_ON_SYNTHETIC_DEMONSTRATION_DATA" if dataset_type == "synthetic_demonstration" else
+            "TRAINED_ON_UNVERIFIED_PROVIDED_DATA"
+        ),
+        "dataset_type": dataset_type,
         "features": FEATURES,
         "dataset_samples": len(df),
         "test_samples": len(X_test),

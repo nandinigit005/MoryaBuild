@@ -29,6 +29,7 @@ export const Sidebar: React.FC<SidebarProps> = () => {
         { to: '/', label: 'Dashboard', icon: LayoutDashboard },
         { to: '/projects', label: 'My Projects', icon: Building2 },
         { to: '/client-portal', label: 'Client Portal', icon: ShieldCheck },
+        { to: '/ai-risk', label: 'AI Project Insights', icon: BrainCircuit, badge: 'AI' },
       ]
     : [
         { to: '/', label: 'Dashboard', icon: LayoutDashboard },

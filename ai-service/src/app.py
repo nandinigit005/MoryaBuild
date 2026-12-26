@@ -57,7 +57,8 @@ def root():
         "service": "Morya Enterprises — Smart Contractor Management & Risk Analysis AI Service",
         "status": "online",
         "tagline": "Building Smarter. Managing Better.",
-        "model_loaded": predictor.is_loaded
+        "model_loaded": predictor.production_ready,
+        "model_artifacts_loaded": predictor.is_loaded
     }
 
 @app.get("/health")
@@ -65,8 +66,10 @@ def health_check():
     return {
         "status": "healthy",
         "company": "Morya Enterprises",
-        "model_loaded": predictor.is_loaded,
+        "model_loaded": predictor.production_ready,
+        "model_artifacts_loaded": predictor.is_loaded,
         "model_version": predictor.metadata.get("model_version", "v1.2.0-morya"),
+        "training_data_type": predictor.metadata.get("dataset_type", "none"),
         "service_type": "FastAPI + scikit-learn"
     }
 
@@ -131,7 +134,7 @@ def trigger_training(background_tasks: BackgroundTasks):
 
     background_tasks.add_task(run_training)
     return {
-        "message": "Model training pipeline triggered in background.",
+        "message": "Synthetic demonstration training triggered. These artifacts are not used for production predictions.",
         "company": "Morya Enterprises",
         "status": "training_started"
     }
