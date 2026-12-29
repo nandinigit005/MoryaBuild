@@ -233,6 +233,7 @@ model Project {
   @@index([clientId])
   @@index([projectManagerId])
   @@index([status])
+  @@map("project")
 }
 
 model Quotation {
@@ -597,6 +598,7 @@ model ProjectDocument {
   uploadedBy User    @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
 
   @@index([projectId])
+  @@map("projectdocument")
 }
 
 model AIRiskPrediction {
