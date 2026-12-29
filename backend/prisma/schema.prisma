@@ -189,6 +189,7 @@ model Client {
 
   @@index([email])
   @@index([name])
+  @@map("client")
 }
 
 model Project {
@@ -261,6 +262,7 @@ model Quotation {
   @@index([quotationNumber])
   @@index([clientId])
   @@index([status])
+  @@map("quotation")
 }
 
 model QuotationItem {
@@ -277,6 +279,7 @@ model QuotationItem {
   quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
 
   @@index([quotationId])
+  @@map("quotationitem")
 }
 
 model Budget {
@@ -300,6 +303,7 @@ model Budget {
   revisions BudgetRevision[]
 
   @@index([projectId])
+  @@map("budget")
 }
 
 model BudgetRevision {
@@ -320,6 +324,7 @@ model BudgetRevision {
 
   @@index([projectId])
   @@index([budgetId])
+  @@map("budgetrevision")
 }
 
 model Expense {
@@ -347,6 +352,7 @@ model Expense {
   @@index([category])
   @@index([expenseDate])
   @@index([approvalStatus])
+  @@map("expense")
 }
 
 model Supplier {
@@ -366,6 +372,7 @@ model Supplier {
   materials Material[]
 
   @@index([name])
+  @@map("supplier")
 }
 
 model Material {
@@ -386,6 +393,7 @@ model Material {
 
   @@index([code])
   @@index([name])
+  @@map("material")
 }
 
 model InventoryMovement {
@@ -407,6 +415,7 @@ model InventoryMovement {
   @@index([materialId])
   @@index([projectId])
   @@index([movementType])
+  @@map("inventorymovement")
 }
 
 model Worker {
@@ -426,6 +435,7 @@ model Worker {
 
   @@index([employeeCode])
   @@index([tradeSkill])
+  @@map("worker")
 }
 
 model Attendance {
@@ -448,6 +458,7 @@ model Attendance {
   @@index([workerId])
   @@index([projectId])
   @@index([date])
+  @@map("attendance")
 }
 
 model Milestone {
@@ -476,6 +487,7 @@ model Milestone {
   @@index([projectId])
   @@index([status])
   @@index([clientApprovalStatus])
+  @@map("milestone")
 }
 
 model MilestoneApprovalLog {
@@ -491,6 +503,7 @@ model MilestoneApprovalLog {
   actor     User      @relation("UserMilestoneApprovals", fields: [actorId], references: [id], onDelete: Restrict)
 
   @@index([milestoneId])
+  @@map("milestoneapprovallog")
 }
 
 model Invoice {
@@ -525,6 +538,7 @@ model Invoice {
   @@index([projectId])
   @@index([clientId])
   @@index([status])
+  @@map("invoice")
 }
 
 model InvoiceItem {
@@ -538,6 +552,7 @@ model InvoiceItem {
   invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
 
   @@index([invoiceId])
+  @@map("invoiceitem")
 }
 
 model Payment {
@@ -558,6 +573,7 @@ model Payment {
 
   @@index([invoiceId])
   @@index([projectId])
+  @@map("payment")
 }
 
 model PaymentVerification {
@@ -581,6 +597,7 @@ model PaymentVerification {
   @@index([invoiceId])
   @@index([projectId])
   @@index([status])
+  @@map("paymentverification")
 }
 
 model ProjectDocument {
@@ -625,6 +642,7 @@ model AIRiskPrediction {
   @@index([projectId])
   @@index([costRiskTier])
   @@index([scheduleRiskTier])
+  @@map("airiskprediction")
 }
 
 model Notification {
@@ -643,6 +661,7 @@ model Notification {
 
   @@index([userId])
   @@index([isRead])
+  @@map("notification")
 }
 
 model ActivityLog {
@@ -661,4 +680,5 @@ model ActivityLog {
 
   @@index([projectId])
   @@index([userId])
+  @@map("activitylog")
 }
