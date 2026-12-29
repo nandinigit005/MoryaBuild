@@ -166,6 +166,7 @@ model User {
 
   @@index([email])
   @@index([role])
+  @@map("user")
 }
 
 model Client {
